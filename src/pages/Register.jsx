@@ -4,7 +4,7 @@ import { supabase } from '../supabaseClient'
 
 export default function Register() {
   const { state } = useLocation()
-  const [email] = useState(state?.email || '')
+  const [email, setEmail] = useState(state?.email || '')
   const [name, setName] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -62,9 +62,11 @@ export default function Register() {
       <form onSubmit={handleRegister} style={styles.form}>
         <input
           type="email"
+          placeholder="Your email address"
           value={email}
-          style={{...styles.input, background: 'var(--grey-light)', color: 'var(--grey-mid)'}}
-          readOnly
+          onChange={e => setEmail(e.target.value)}
+          style={styles.input}
+          required
         />
         <input
           type="text"
